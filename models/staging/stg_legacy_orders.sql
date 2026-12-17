@@ -1,0 +1,23 @@
+select
+    'legacy' as source_system,
+    id as order_id,
+    employee_id,
+    customer_id,
+    order_date,
+    shipped_date,
+    shipper_id,
+    ship_name,
+    ship_address,
+    ship_city,
+    ship_state_province,
+    ship_zip_postal_code,
+    ship_country_region,
+    cast(shipping_fee as double) as shipping_fee,
+    taxes,
+    payment_type,
+    paid_date,
+    notes,
+    tax_rate,
+    tax_status_id,
+    status_id as order_status_id
+from {{ source('raw', 'legacy_orders') }}
